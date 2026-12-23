@@ -3,7 +3,7 @@ local ts = require("nvim-treesitter")
 local ensure_installed = {
     --languages
     "go", "rust", "typescript", "javascript", "tsx",
-    "html", "css", "json", "bash",
+    "html", "css", "json", "bash", "python",
     -- extras
     "http", "dockerfile",
 }

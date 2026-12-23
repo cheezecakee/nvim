@@ -25,4 +25,6 @@ vim.lsp.enable({
 	"lua_ls",
 	"marksman",
 	"gopls",
+
+	"basedpyright",
 })

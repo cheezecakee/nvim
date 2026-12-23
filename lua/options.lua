@@ -9,6 +9,7 @@ o.nu = true
 o.relativenumber = true
 
 o.guioptions = o.guioptions - { "e" }
+o.fileformats = { "unix", "dos" } -- prefer LF when creating files
 
 function _G.MyTabLine()
 	local s = ""

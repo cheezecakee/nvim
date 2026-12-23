@@ -9,28 +9,11 @@ vim.pack.add({
 	"https://github.com/mfussenegger/nvim-lint",
 	"https://github.com/stevearc/conform.nvim",
 	"https://github.com/folke/snacks.nvim",
+	"https://github.com/coder/claudecode.nvim",
 })
-
-local key = vim.keymap
 
 ---- oil ----
-require("oil").setup({
-	default_file_explorer = true,
-	columns = {
-		"icon",
-		-- "permissions",
-		-- "size",
-		-- "mtime",
-	},
-	-- Buffer-local options to use for oil buffers
-	buf_options = {
-		buflisted = false,
-		bufhidden = "hide",
-	},
-	dependencies = { { "echasnovski/mini.icons", opts = {} } },
-})
-key.set("n", "-", "<CMD>Oil<CR>", { desc = "Open parent directory" })
-key.set("n", "<leader>-", require("oil").toggle_float)
+require("oil-nvim")
 
 ---- mini ----
 require("mini")
@@ -40,6 +23,9 @@ require("snack")
 
 ---- nvim treesitter ----
 require("treesitter")
+
+---- claude ----
+require("claude")
 
 ---- lsp ----
 require("lsp")

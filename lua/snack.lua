@@ -119,6 +119,7 @@ Snacks.setup({
 	},
 })
 
+--[[
 vim.api.nvim_create_autocmd("User", {
 	pattern = "OilActionsPost",
 	callback = function(event)
@@ -127,6 +128,7 @@ vim.api.nvim_create_autocmd("User", {
 		end
 	end,
 })
+--]]
 
 --- picker ---
 key.set("n", "<leader>pf", function()
