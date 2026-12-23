@@ -54,6 +54,10 @@ vim.api.nvim_create_autocmd("ColorScheme", {
 local MiniClue = require("mini.clue")
 
 MiniClue.setup({
+	window = {
+		delay = 300, -- ms before the helper popup appears
+	},
+
 	triggers = {
 		-- Leader triggers
 		{ mode = { "n", "x" }, keys = "<Leader>" },

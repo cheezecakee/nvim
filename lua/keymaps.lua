@@ -1,5 +1,8 @@
 local key = vim.keymap
 
+-- stop a lone Space (leader) from moving the cursor
+key.set({ "n", "v" }, "<Space>", "<Nop>", { silent = true })
+
 -- keymap selected text WITHOUT losing what you wanted
 key.set("x", "p", [["_dP]], { desc = "Paste over selection without losing yanked text" })
 

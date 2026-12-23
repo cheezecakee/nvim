@@ -18,6 +18,12 @@ Snacks.setup({
 	},
 	picker = {
 		enabled = true,
+		win = {
+			input = {
+				-- no completion popup in the picker search box
+				b = { minicompletion_disable = true },
+			},
+		},
 		matchers = {
 			frecency = true,
 			cwd_bonus = false,
@@ -119,6 +125,7 @@ Snacks.setup({
 	},
 })
 
+--[[
 vim.api.nvim_create_autocmd("User", {
 	pattern = "OilActionsPost",
 	callback = function(event)
@@ -127,6 +134,7 @@ vim.api.nvim_create_autocmd("User", {
 		end
 	end,
 })
+--]]
 
 --- picker ---
 key.set("n", "<leader>pf", function()
@@ -144,6 +152,10 @@ end, { desc = "Search Keymaps" })
 key.set("n", "<leader>xx", function()
 	Snacks.picker.diagnostics()
 end, { desc = "Snacks diagnostics" })
+
+key.set("n", "<leader>ds", function()
+	Snacks.picker.diagnostics_buffer({ layout = "ivy" })
+end, { desc = "Diagnostics (current file)" })
 
 key.set("n", "<leader>vh", function()
 	Snacks.picker.help()
