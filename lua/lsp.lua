@@ -21,8 +21,12 @@ vim.lsp.config("lua_ls", {
 	},
 })
 
+vim.lsp.config("clangd", require("esp32").lsp_config())
+
 vim.lsp.enable({
 	"lua_ls",
 	"marksman",
 	"gopls",
+	"clangd",
+	"basedpyright",
 })
