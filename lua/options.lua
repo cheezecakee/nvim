@@ -9,6 +9,7 @@ o.nu = true
 o.relativenumber = true
 
 o.guioptions = o.guioptions - { "e" }
+o.fileformats = { "unix", "dos" } -- prefer LF when creating files
 
 function _G.MyTabLine()
 	local s = ""
@@ -32,7 +33,15 @@ vim.o.showtabline = 2 -- 2 = always show; 1 = only with 2+ tabs (matches earlier
 
 -- shell --
 if vim.fn.has("win32") == 1 then
+	vim.env.CC = "gcc" -- compiler for tree-sitter parsers
 	o.shell = "pwsh"
+	-- Store (MSIX) pwsh is an alias Neovim can't detect, so resolve the real exe
+	if vim.fn.executable("pwsh") == 0 then
+		local real = vim.uv.fs_readlink(vim.env.LOCALAPPDATA .. "\\Microsoft\\WindowsApps\\pwsh.exe")
+		if real then
+			o.shell = '"' .. real .. '"'
+		end
+	end
 	o.shellquote = ""
 	o.shellpipe = "|"
 	o.shellxquote = ""
@@ -91,6 +100,6 @@ o.mouse = "a"
 vim.api.nvim_create_autocmd("TextYankPost", {
 	desc = "Hightlight when yanking (copying) text",
 	callback = function()
-		vim.hl.on_yank()
+		(vim.hl.hl_op)()
 	end,
 })
