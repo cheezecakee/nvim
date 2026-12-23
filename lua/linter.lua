@@ -10,7 +10,6 @@ lint.linters_by_ft = {
 	svelte = { "biomejs" },
 	python = { "pylint" },
 	markdown = { "markdownlint-cli2" },
-    nix = { "statix" },
 }
 
 -- statix only where it exists (NixOS), so .nix files don't error on Windows
